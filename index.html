@@ -238,6 +238,284 @@
     }
 
     /* ============================================================
+       INTRO QUIZ (SCREEN 0: PIRATE SKULL + PRE-GATE QUESTIONS)
+       ============================================================ */
+    #screen-intro {
+      background: #000000;
+      padding: 20px 14px;
+      overflow: hidden;
+    }
+
+    #screen-intro::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(22, 30, 52, 0.28) 0%, #000000 72%);
+      pointer-events: none;
+    }
+
+    .intro-stage {
+      position: relative;
+      z-index: 10;
+      width: min(92vw, 520px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .skull-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: skullFloat 2.4s steps(4) infinite;
+      filter: drop-shadow(0 0 18px rgba(255, 255, 255, 0.16));
+    }
+
+    .skull-wrap.hidden {
+      display: none;
+    }
+
+    .pirate-skull-svg {
+      width: clamp(110px, 28vw, 152px);
+      height: auto;
+      display: block;
+      image-rendering: pixelated;
+      shape-rendering: crispEdges;
+    }
+
+    @keyframes skullFloat {
+      0%,
+      100% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-6px);
+      }
+    }
+
+    .intro-card {
+      width: 100%;
+      background: #05070e;
+      border: 4px solid #ffffff;
+      box-shadow:
+        0 0 0 4px #000,
+        0 10px 0 4px rgba(0, 0, 0, 0.7),
+        inset 0 0 0 4px #1d2b53;
+      padding: 28px 22px 24px;
+      text-align: center;
+      transform-origin: center center;
+    }
+
+    .intro-card.opening {
+      animation: introOpen 0.26s steps(4) both;
+    }
+
+    .intro-card.closing {
+      animation: introClose 0.2s steps(3) both;
+    }
+
+    .intro-card.shake {
+      animation: boxShake 0.42s steps(6) both;
+      border-color: var(--accent-red);
+      box-shadow:
+        0 0 0 4px #000,
+        0 0 26px rgba(255, 77, 77, 0.7),
+        inset 0 0 0 4px #5c0f15;
+    }
+
+    .intro-card.ok-flash {
+      border-color: var(--accent-green);
+      box-shadow:
+        0 0 0 4px #000,
+        0 0 26px rgba(74, 222, 128, 0.6),
+        inset 0 0 0 4px #14532d;
+    }
+
+    @keyframes introOpen {
+      0% {
+        opacity: 0;
+        transform: scale(0.86);
+      }
+
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes introClose {
+      0% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      100% {
+        opacity: 0;
+        transform: scale(0.86);
+      }
+    }
+
+    .intro-step-pill {
+      display: inline-block;
+      margin-bottom: 16px;
+      padding: 5px 10px;
+      font-size: 9px;
+      letter-spacing: 1px;
+      color: var(--accent-gold);
+      background: #111827;
+      border: 2px solid #475569;
+    }
+
+    .intro-question {
+      margin: 0 0 22px;
+      font-size: clamp(12px, 3vw, 16px);
+      line-height: 1.75;
+      color: #ffffff;
+      text-shadow: 3px 3px 0 #000;
+      word-break: break-word;
+    }
+
+    .intro-choices {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .intro-choices .btn-8bit {
+      min-width: 120px;
+    }
+
+    .btn-green {
+      background: #16a34a;
+      border-color: #dcfce7;
+    }
+
+    .btn-red {
+      background: #dc2626;
+      border-color: #fee2e2;
+    }
+
+    .intro-form {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .intro-input {
+      font-family: var(--font-pixel);
+      font-size: clamp(16px, 4vw, 20px);
+      width: min(100%, 300px);
+      text-align: center;
+      padding: 13px 12px;
+      background: #000000;
+      color: var(--accent-cyan);
+      border: 4px solid #ffffff;
+      box-shadow: inset 0 4px 0 #1e293b, 0 0 0 3px #000;
+      outline: none;
+      letter-spacing: 1.5px;
+      caret-color: var(--accent-gold);
+      user-select: text;
+    }
+
+    .intro-input::placeholder {
+      color: #475569;
+      font-size: 12px;
+      letter-spacing: 1px;
+    }
+
+    .intro-input:focus {
+      border-color: var(--accent-gold);
+      box-shadow:
+        inset 0 4px 0 #3f2b00,
+        0 0 0 3px #000,
+        0 0 16px rgba(255, 212, 59, 0.55);
+    }
+
+    .intro-status {
+      min-height: 20px;
+      margin-top: 16px;
+      font-size: 9px;
+      line-height: 1.6;
+      color: #94a3b8;
+    }
+
+    .intro-status.error {
+      color: var(--accent-red);
+      text-shadow: 2px 2px 0 #000;
+    }
+
+    .intro-status.ok {
+      color: var(--accent-green);
+      text-shadow: 2px 2px 0 #000;
+    }
+
+    /* Popup message overlay for "No" answers */
+    .intro-popup-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 860;
+      background: rgba(0, 0, 0, 0.88);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.16s ease;
+    }
+
+    .intro-popup-overlay.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .intro-popup {
+      width: min(90vw, 400px);
+      background: #080d1a;
+      border: 4px solid var(--accent-red);
+      box-shadow:
+        0 0 0 4px #000,
+        0 0 32px rgba(255, 77, 77, 0.45),
+        inset 0 0 0 4px #3f1018;
+      padding: 26px 20px 22px;
+      text-align: center;
+      transform: scale(0.9);
+      transition: transform 0.16s steps(3);
+    }
+
+    .intro-popup-overlay.open .intro-popup {
+      transform: scale(1);
+    }
+
+    .intro-popup-msg {
+      margin: 0 0 22px;
+      font-size: clamp(12px, 3vw, 15px);
+      line-height: 1.75;
+      color: #ffffff;
+      text-shadow: 2px 2px 0 #000;
+    }
+
+    .intro-popup-emoji {
+      display: block;
+      margin-top: 12px;
+      font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+      font-size: 46px;
+      line-height: 1.2;
+      animation: skullFloat 1.2s steps(3) infinite;
+    }
+
+    .intro-popup-emoji.hidden {
+      display: none;
+    }
+
+    /* ============================================================
        SCREEN 1: LA CASA (AGE GATE)
        ============================================================ */
     #screen-gate {
@@ -865,8 +1143,173 @@
     <span id="sfx-label">SFX: ON</span>
   </button>
 
+  <!-- SCREEN 0: INTRO QUESTIONS (DARK BACKGROUND + 8-BIT PIRATE SKULL) -->
+  <section id="screen-intro" class="screen active" aria-label="Preguntas iniciales">
+    <div class="intro-stage">
+      <div id="intro-skull-wrap" class="skull-wrap" aria-hidden="true">
+        <!-- 8-bit Pirate Skull & Crossbones -->
+        <svg class="pirate-skull-svg" viewBox="0 0 23 20" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="1" width="2" height="1" fill="#f8fafc" />
+          <rect x="7" y="1" width="8" height="1" fill="#fb7185" />
+          <rect x="18" y="1" width="2" height="1" fill="#f8fafc" />
+          <rect x="1" y="2" width="4" height="1" fill="#f8fafc" />
+          <rect x="6" y="2" width="4" height="1" fill="#e11d48" />
+          <rect x="10" y="2" width="1" height="1" fill="#ffffff" />
+          <rect x="11" y="2" width="5" height="1" fill="#e11d48" />
+          <rect x="17" y="2" width="4" height="1" fill="#f8fafc" />
+          <rect x="2" y="3" width="2" height="1" fill="#f8fafc" />
+          <rect x="4" y="3" width="1" height="1" fill="#94a3b8" />
+          <rect x="5" y="3" width="2" height="1" fill="#e11d48" />
+          <rect x="7" y="3" width="1" height="1" fill="#ffffff" />
+          <rect x="8" y="3" width="5" height="1" fill="#e11d48" />
+          <rect x="13" y="3" width="1" height="1" fill="#ffffff" />
+          <rect x="14" y="3" width="3" height="1" fill="#e11d48" />
+          <rect x="17" y="3" width="1" height="1" fill="#94a3b8" />
+          <rect x="18" y="3" width="2" height="1" fill="#f8fafc" />
+          <rect x="3" y="4" width="2" height="1" fill="#94a3b8" />
+          <rect x="5" y="4" width="12" height="1" fill="#e11d48" />
+          <rect x="17" y="4" width="2" height="1" fill="#94a3b8" />
+          <rect x="20" y="4" width="2" height="1" fill="#fb7185" />
+          <rect x="4" y="5" width="2" height="1" fill="#94a3b8" />
+          <rect x="6" y="5" width="11" height="1" fill="#be123c" />
+          <rect x="17" y="5" width="2" height="1" fill="#94a3b8" />
+          <rect x="19" y="5" width="2" height="1" fill="#e11d48" />
+          <rect x="5" y="6" width="1" height="1" fill="#94a3b8" />
+          <rect x="6" y="6" width="1" height="1" fill="#f59e0b" />
+          <rect x="7" y="6" width="8" height="1" fill="#ffd43b" />
+          <rect x="15" y="6" width="1" height="1" fill="#f59e0b" />
+          <rect x="16" y="6" width="1" height="1" fill="#94a3b8" />
+          <rect x="19" y="6" width="1" height="1" fill="#be123c" />
+          <rect x="20" y="6" width="1" height="1" fill="#e11d48" />
+          <rect x="5" y="7" width="1" height="1" fill="#94a3b8" />
+          <rect x="6" y="7" width="10" height="1" fill="#f8fafc" />
+          <rect x="16" y="7" width="1" height="1" fill="#94a3b8" />
+          <rect x="19" y="7" width="2" height="1" fill="#be123c" />
+          <rect x="4" y="8" width="1" height="1" fill="#cbd5e1" />
+          <rect x="5" y="8" width="12" height="1" fill="#f8fafc" />
+          <rect x="17" y="8" width="1" height="1" fill="#cbd5e1" />
+          <rect x="4" y="9" width="1" height="1" fill="#cbd5e1" />
+          <rect x="5" y="9" width="1" height="1" fill="#f8fafc" />
+          <rect x="6" y="9" width="3" height="1" fill="#05070e" />
+          <rect x="9" y="9" width="4" height="1" fill="#f8fafc" />
+          <rect x="13" y="9" width="3" height="1" fill="#05070e" />
+          <rect x="16" y="9" width="1" height="1" fill="#f8fafc" />
+          <rect x="17" y="9" width="1" height="1" fill="#cbd5e1" />
+          <rect x="4" y="10" width="1" height="1" fill="#cbd5e1" />
+          <rect x="5" y="10" width="1" height="1" fill="#f8fafc" />
+          <rect x="6" y="10" width="1" height="1" fill="#05070e" />
+          <rect x="7" y="10" width="1" height="1" fill="#334155" />
+          <rect x="8" y="10" width="1" height="1" fill="#05070e" />
+          <rect x="9" y="10" width="4" height="1" fill="#f8fafc" />
+          <rect x="13" y="10" width="1" height="1" fill="#05070e" />
+          <rect x="14" y="10" width="1" height="1" fill="#334155" />
+          <rect x="15" y="10" width="1" height="1" fill="#05070e" />
+          <rect x="16" y="10" width="1" height="1" fill="#f8fafc" />
+          <rect x="17" y="10" width="1" height="1" fill="#cbd5e1" />
+          <rect x="4" y="11" width="1" height="1" fill="#cbd5e1" />
+          <rect x="5" y="11" width="1" height="1" fill="#f8fafc" />
+          <rect x="6" y="11" width="3" height="1" fill="#05070e" />
+          <rect x="9" y="11" width="4" height="1" fill="#f8fafc" />
+          <rect x="13" y="11" width="3" height="1" fill="#05070e" />
+          <rect x="16" y="11" width="1" height="1" fill="#f8fafc" />
+          <rect x="17" y="11" width="1" height="1" fill="#cbd5e1" />
+          <rect x="5" y="12" width="1" height="1" fill="#94a3b8" />
+          <rect x="6" y="12" width="4" height="1" fill="#f8fafc" />
+          <rect x="10" y="12" width="2" height="1" fill="#05070e" />
+          <rect x="12" y="12" width="4" height="1" fill="#f8fafc" />
+          <rect x="16" y="12" width="1" height="1" fill="#94a3b8" />
+          <rect x="5" y="13" width="1" height="1" fill="#cbd5e1" />
+          <rect x="6" y="13" width="4" height="1" fill="#f8fafc" />
+          <rect x="10" y="13" width="2" height="1" fill="#05070e" />
+          <rect x="12" y="13" width="4" height="1" fill="#f8fafc" />
+          <rect x="16" y="13" width="1" height="1" fill="#cbd5e1" />
+          <rect x="4" y="14" width="14" height="1" fill="#cbd5e1" />
+          <rect x="2" y="15" width="2" height="1" fill="#f8fafc" />
+          <rect x="5" y="15" width="1" height="1" fill="#94a3b8" />
+          <rect x="6" y="15" width="1" height="1" fill="#f8fafc" />
+          <rect x="7" y="15" width="1" height="1" fill="#05070e" />
+          <rect x="8" y="15" width="1" height="1" fill="#f8fafc" />
+          <rect x="9" y="15" width="1" height="1" fill="#05070e" />
+          <rect x="10" y="15" width="2" height="1" fill="#f8fafc" />
+          <rect x="12" y="15" width="1" height="1" fill="#05070e" />
+          <rect x="13" y="15" width="1" height="1" fill="#f8fafc" />
+          <rect x="14" y="15" width="1" height="1" fill="#05070e" />
+          <rect x="15" y="15" width="1" height="1" fill="#f8fafc" />
+          <rect x="16" y="15" width="1" height="1" fill="#94a3b8" />
+          <rect x="18" y="15" width="2" height="1" fill="#f8fafc" />
+          <rect x="1" y="16" width="4" height="1" fill="#f8fafc" />
+          <rect x="6" y="16" width="1" height="1" fill="#f8fafc" />
+          <rect x="7" y="16" width="1" height="1" fill="#05070e" />
+          <rect x="8" y="16" width="1" height="1" fill="#f8fafc" />
+          <rect x="9" y="16" width="1" height="1" fill="#05070e" />
+          <rect x="10" y="16" width="2" height="1" fill="#f8fafc" />
+          <rect x="12" y="16" width="1" height="1" fill="#05070e" />
+          <rect x="13" y="16" width="1" height="1" fill="#f8fafc" />
+          <rect x="14" y="16" width="1" height="1" fill="#05070e" />
+          <rect x="15" y="16" width="1" height="1" fill="#f8fafc" />
+          <rect x="17" y="16" width="4" height="1" fill="#f8fafc" />
+          <rect x="1" y="17" width="4" height="1" fill="#f8fafc" />
+          <rect x="6" y="17" width="1" height="1" fill="#94a3b8" />
+          <rect x="7" y="17" width="1" height="1" fill="#05070e" />
+          <rect x="8" y="17" width="1" height="1" fill="#94a3b8" />
+          <rect x="9" y="17" width="1" height="1" fill="#05070e" />
+          <rect x="10" y="17" width="2" height="1" fill="#94a3b8" />
+          <rect x="12" y="17" width="1" height="1" fill="#05070e" />
+          <rect x="13" y="17" width="1" height="1" fill="#94a3b8" />
+          <rect x="14" y="17" width="1" height="1" fill="#05070e" />
+          <rect x="15" y="17" width="1" height="1" fill="#94a3b8" />
+          <rect x="17" y="17" width="4" height="1" fill="#f8fafc" />
+          <rect x="2" y="18" width="2" height="1" fill="#f8fafc" />
+          <rect x="18" y="18" width="2" height="1" fill="#f8fafc" />
+        </svg>
+      </div>
+
+      <div id="intro-card" class="intro-card opening">
+        <div id="intro-step-pill" class="intro-step-pill">PREGUNTA 1 / 4</div>
+        <h1 id="intro-question" class="intro-question">¡Holi! ¿Estás segura de que quieres continuar?</h1>
+
+        <div id="intro-choices" class="intro-choices">
+          <button id="intro-btn-yes" class="btn-8bit btn-green" type="button">
+            <span class="btn-arrow">►</span>
+            <span>Si</span>
+          </button>
+          <button id="intro-btn-no" class="btn-8bit btn-red" type="button">
+            <span class="btn-arrow">►</span>
+            <span>No</span>
+          </button>
+        </div>
+
+        <form id="intro-form" class="intro-form" novalidate style="display: none;">
+          <input id="intro-input" class="intro-input" type="text" placeholder="Escribe aquí..." autocomplete="off"
+            aria-label="Escribe tu respuesta" />
+          <button id="intro-submit-btn" class="btn-8bit btn-gold" type="submit">
+            <span class="btn-arrow">►</span>
+            <span>ENTRAR</span>
+          </button>
+        </form>
+
+        <div id="intro-status" class="intro-status"></div>
+      </div>
+    </div>
+
+    <!-- Popup for wrong "No" choices -->
+    <div id="intro-popup-overlay" class="intro-popup-overlay" role="dialog" aria-modal="true"
+      aria-labelledby="intro-popup-msg">
+      <div class="intro-popup">
+        <p id="intro-popup-msg" class="intro-popup-msg">
+          <span id="intro-popup-text"></span>
+          <span id="intro-popup-emoji" class="intro-popup-emoji hidden" aria-hidden="true">🤡</span>
+        </p>
+        <button id="intro-popup-ok" class="btn-8bit btn-gold" type="button">
+          <span class="btn-arrow">►</span>
+          <span>ok</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
   <!-- SCREEN 1: LA CASA (AGE GATE) -->
-  <section id="screen-gate" class="screen active" aria-label="Pantalla de acceso">
+  <section id="screen-gate" class="screen" aria-label="Pantalla de acceso">
     <div id="gate-bg" class="gate-bg"></div>
     <canvas id="gate-fx-canvas"></canvas>
 
@@ -1179,6 +1622,213 @@
       }
 
       /* ==========================================================
+         2B. SCREEN 0: INTRO QUESTIONS (BEFORE AGE GATE)
+         ========================================================== */
+      const screenIntro = document.getElementById('screen-intro');
+      const introSkullWrap = document.getElementById('intro-skull-wrap');
+      const introCard = document.getElementById('intro-card');
+      const introStepPill = document.getElementById('intro-step-pill');
+      const introQuestion = document.getElementById('intro-question');
+      const introChoices = document.getElementById('intro-choices');
+      const introBtnYes = document.getElementById('intro-btn-yes');
+      const introBtnNo = document.getElementById('intro-btn-no');
+      const introForm = document.getElementById('intro-form');
+      const introInput = document.getElementById('intro-input');
+      const introStatus = document.getElementById('intro-status');
+      const introPopupOverlay = document.getElementById('intro-popup-overlay');
+      const introPopupText = document.getElementById('intro-popup-text');
+      const introPopupEmoji = document.getElementById('intro-popup-emoji');
+      const introPopupOk = document.getElementById('intro-popup-ok');
+
+      const INTRO_STEPS = [
+        {
+          pill: 'PREGUNTA 1 / 4',
+          text: '¡Holi! ¿Estás segura de que quieres continuar?',
+          type: 'choice',
+          showSkull: true,
+          noMessage: 'Buuuu! Pa eso!? xd',
+          noEmoji: ''
+        },
+        {
+          pill: 'PREGUNTA 2 / 4',
+          text: '¿Qué signo eres?',
+          type: 'text',
+          answer: 'libra',
+          showSkull: false,
+          placeholder: 'Escribe tu signo...'
+        },
+        {
+          pill: 'PREGUNTA 3 / 4',
+          text: '¿De qué color es tu cabello?',
+          type: 'text',
+          answer: 'rojo',
+          showSkull: false,
+          placeholder: 'Escribe el color...'
+        },
+        {
+          pill: 'PREGUNTA 4 / 4',
+          text: '¿Eres lokis xd?',
+          type: 'choice',
+          showSkull: false,
+          noMessage: 'A mí no me engañas xd',
+          noEmoji: '🤡'
+        }
+      ];
+
+      let introActive = true;
+      let introStepIdx = 0;
+      let introTransitioning = false;
+
+      function renderIntroStep(idx) {
+        const step = INTRO_STEPS[idx];
+        introStepPill.textContent = step.pill;
+        introQuestion.textContent = step.text;
+        introSkullWrap.classList.toggle('hidden', !step.showSkull);
+        introStatus.textContent = '';
+        introStatus.className = 'intro-status';
+        introCard.classList.remove('shake', 'ok-flash', 'closing');
+
+        if (step.type === 'choice') {
+          introChoices.style.display = 'flex';
+          introForm.style.display = 'none';
+        } else {
+          introChoices.style.display = 'none';
+          introForm.style.display = 'flex';
+          introInput.value = '';
+          introInput.placeholder = step.placeholder || 'Escribe aquí...';
+          setTimeout(() => introInput.focus(), 140);
+        }
+
+        introCard.classList.remove('opening');
+        void introCard.offsetWidth;
+        introCard.classList.add('opening');
+      }
+
+      function showIntroPopup(message, emoji = '') {
+        introPopupText.textContent = message;
+        if (emoji) {
+          introPopupEmoji.textContent = emoji;
+          introPopupEmoji.classList.remove('hidden');
+        } else {
+          introPopupEmoji.classList.add('hidden');
+        }
+        introPopupOverlay.classList.add('open');
+        setTimeout(() => introPopupOk.focus(), 60);
+      }
+
+      function hideIntroPopup() {
+        if (!introPopupOverlay.classList.contains('open')) return;
+        SFX.click();
+        introPopupOverlay.classList.remove('open');
+      }
+
+      function shakeIntroCard(message) {
+        SFX.error();
+        introCard.classList.remove('shake', 'opening');
+        void introCard.offsetWidth;
+        introCard.classList.add('shake');
+        introStatus.className = 'intro-status error';
+        introStatus.textContent = message;
+        setTimeout(() => introCard.classList.remove('shake'), 440);
+      }
+
+      function advanceIntroStep() {
+        if (introTransitioning) return;
+        introTransitioning = true;
+
+        if (introStepIdx < INTRO_STEPS.length - 1) {
+          SFX.sparkle();
+          introCard.classList.add('ok-flash');
+          introStatus.className = 'intro-status ok';
+          introStatus.textContent = '★ ¡CORRECTO! ★';
+
+          setTimeout(() => {
+            introCard.classList.remove('opening');
+            introCard.classList.add('closing');
+          }, 320);
+
+          setTimeout(() => {
+            introStepIdx++;
+            renderIntroStep(introStepIdx);
+            introTransitioning = false;
+          }, 540);
+        } else {
+          // Last intro question passed -> pixel wipe into the animated age gate screen!
+          SFX.levelUp();
+          introCard.classList.add('ok-flash');
+          introStatus.className = 'intro-status ok';
+          introStatus.textContent = '★ ¡YA SABÍA! ENTRANDO... ★';
+          spawnConfettiBurst(60, 0.5, 0.45);
+
+          setTimeout(() => {
+            curtain.classList.add('active', 'cover');
+          }, 480);
+
+          setTimeout(() => {
+            introActive = false;
+            gateActive = true;
+            screenIntro.classList.remove('active');
+            screenGate.classList.add('active');
+            curtain.classList.remove('cover');
+            setTimeout(() => {
+              curtain.classList.remove('active');
+              ageInput.focus();
+            }, 420);
+          }, 920);
+        }
+      }
+
+      introBtnYes.addEventListener('click', () => {
+        ensureAudioCtx();
+        SFX.click();
+        advanceIntroStep();
+      });
+
+      introBtnNo.addEventListener('click', () => {
+        if (introTransitioning) return;
+        ensureAudioCtx();
+        SFX.error();
+        const step = INTRO_STEPS[introStepIdx];
+        showIntroPopup(step.noMessage || '¡Intenta de nuevo!', step.noEmoji || '');
+      });
+
+      introBtnYes.addEventListener('mouseenter', () => SFX.hover());
+      introBtnNo.addEventListener('mouseenter', () => SFX.hover());
+
+      introPopupOk.addEventListener('click', hideIntroPopup);
+      introPopupOverlay.addEventListener('click', (e) => {
+        if (e.target === introPopupOverlay) hideIntroPopup();
+      });
+
+      introInput.addEventListener('input', () => {
+        SFX.type();
+      });
+
+      introForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (introTransitioning) return;
+        ensureAudioCtx();
+        const step = INTRO_STEPS[introStepIdx];
+        const raw = introInput.value.trim();
+        const normalized = raw.toLowerCase();
+
+        if (!raw) {
+          shakeIntroCard('¡ESCRIBE TU RESPUESTA PRIMERO!');
+          introInput.focus();
+          return;
+        }
+
+        if (normalized === step.answer) {
+          introInput.blur();
+          advanceIntroStep();
+        } else {
+          shakeIntroCard('¡NOP! INTENTA DE NUEVO ;)');
+          introInput.value = '';
+          introInput.focus();
+        }
+      });
+
+      /* ==========================================================
          3. SCREEN 1: LA CASA (BACKGROUND + BUBBLES + AGE GATE)
          ========================================================== */
       const screenGate = document.getElementById('screen-gate');
@@ -1210,7 +1860,7 @@
       resizeGateFx();
       window.addEventListener('resize', resizeGateFx);
 
-      let gateActive = true;
+      let gateActive = false;
       let wrongAttempts = 0;
 
       function drawGateFx(t) {
@@ -1753,6 +2403,9 @@
 
       /* Keyboard shortcuts */
       window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && introPopupOverlay.classList.contains('open')) {
+          hideIntroPopup();
+        }
         if (e.key === 'Escape' && videoModal.classList.contains('open')) {
           closeVideoModal(false);
         }
@@ -1774,9 +2427,12 @@
       }
       requestAnimationFrame(loop);
 
-      // Gentle autofocus on input on load
+      // Start cleanly on the first intro question
+      renderIntroStep(0);
       window.addEventListener('load', () => {
-        setTimeout(() => ageInput.focus(), 180);
+        if (!introActive && gateActive) {
+          setTimeout(() => ageInput.focus(), 180);
+        }
       });
     })();
   </script>
